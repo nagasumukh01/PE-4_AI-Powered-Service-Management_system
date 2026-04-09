@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assigned_Agent__c</fullName>
+    <description>The agent assigned to handle this case, set automatically by the assignment handler</description>
+    <externalId>false</externalId>
+    <label>Assigned Agent</label>
+    <referenceTo>Agent__c</referenceTo>
+    <relationshipLabel>Assigned Cases</relationshipLabel>
+    <relationshipName>Assigned_Cases</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

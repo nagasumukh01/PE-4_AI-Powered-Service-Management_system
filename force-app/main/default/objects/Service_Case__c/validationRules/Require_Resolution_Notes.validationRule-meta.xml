@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Resolution_Notes</fullName>
+    <active>true</active>
+    <description>When resolving a case, resolution notes must be provided to document how the issue was fixed</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status__c, 'Resolved'),
+    ISBLANK(Resolution_Notes__c)
+)</errorConditionFormula>
+    <errorDisplayField>Resolution_Notes__c</errorDisplayField>
+    <errorMessage>Resolution Notes are required when setting the status to Resolved. Please describe how the issue was fixed.</errorMessage>
+</ValidationRule>

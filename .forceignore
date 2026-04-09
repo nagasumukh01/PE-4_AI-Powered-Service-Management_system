@@ -1,0 +1,13 @@
+# List files or directories below to ignore during deployment
+# Standard Salesforce ignores
+**profiles/**
+**appMenus/**
+**objectTranslations/**
+
+# LWC test files
+**/__tests__/**
+
+# OS/IDE files
+.DS_Store
+.sfdx
+.localdevserver

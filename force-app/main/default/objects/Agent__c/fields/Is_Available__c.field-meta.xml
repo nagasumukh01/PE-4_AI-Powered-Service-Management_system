@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Available__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Whether the agent is available to accept new case assignments</description>
+    <externalId>false</externalId>
+    <label>Is Available</label>
+    <type>Checkbox</type>
+</CustomField>

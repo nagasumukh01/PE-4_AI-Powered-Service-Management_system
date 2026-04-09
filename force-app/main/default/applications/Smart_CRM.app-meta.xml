@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultLandingTab>standard-home</defaultLandingTab>
+    <description>AI-Powered Smart CRM &amp; Service Management System. Manage customers, service cases with AI priority classification, agent assignment, and feedback collection.</description>
+    <formFactors>
+        <formFactor>Large</formFactor>
+        <formFactor>Medium</formFactor>
+        <formFactor>Small</formFactor>
+    </formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <label>Smart CRM</label>
+    <navType>Standard</navType>
+    <tabs>
+        <tab>standard-home</tab>
+        <tab>Customer__c</tab>
+        <tab>Service_Case__c</tab>
+        <tab>Agent__c</tab>
+        <tab>Feedback__c</tab>
+    </tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>standard-UtilityBar</utilityBar>
+</CustomApplication>

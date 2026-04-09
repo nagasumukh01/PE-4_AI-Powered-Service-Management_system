@@ -1,0 +1,156 @@
+<template>
+    <!-- ═══════════════════════════════════════════════════════════════
+         CASE DASHBOARD - Smart CRM
+         Shows summary cards, priority breakdown, and recent cases table
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <lightning-card title="📊 Smart CRM Dashboard" icon-name="standard:dashboard">
+
+        <!-- ─── Loading Spinner ────────────────────────────────────── -->
+        <template lwc:if={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <lightning-spinner alternative-text="Loading dashboard..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- ─── Error State ────────────────────────────────────────── -->
+        <template lwc:if={error}>
+            <div class="slds-p-around_medium">
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">error</span>
+                    <h2>Error loading dashboard data. Please try again.</h2>
+                </div>
+            </div>
+        </template>
+
+        <!-- ─── Dashboard Content ──────────────────────────────────── -->
+        <template lwc:if={summary}>
+            
+            <!-- ═══ Summary Cards Row ═══ -->
+            <div class="slds-p-around_medium">
+                <div class="slds-text-heading_medium slds-p-bottom_small">
+                    <lightning-icon icon-name="utility:chart" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    Case Overview
+                </div>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    
+                    <!-- Total Cases Card -->
+                    <div class="slds-col slds-size_1-of-5 slds-p-around_x-small">
+                        <div class="dashboard-card card-total">
+                            <div class="card-icon">📋</div>
+                            <div class="card-number">{summary.total}</div>
+                            <div class="card-label">Total Cases</div>
+                        </div>
+                    </div>
+
+                    <!-- New Cases Card -->
+                    <div class="slds-col slds-size_1-of-5 slds-p-around_x-small">
+                        <div class="dashboard-card card-new">
+                            <div class="card-icon">🆕</div>
+                            <div class="card-number">{summary.new_count}</div>
+                            <div class="card-label">New</div>
+                        </div>
+                    </div>
+
+                    <!-- In Progress Card -->
+                    <div class="slds-col slds-size_1-of-5 slds-p-around_x-small">
+                        <div class="dashboard-card card-progress">
+                            <div class="card-icon">⚙️</div>
+                            <div class="card-number">{summary.inProgress}</div>
+                            <div class="card-label">In Progress</div>
+                        </div>
+                    </div>
+
+                    <!-- Escalated Card -->
+                    <div class="slds-col slds-size_1-of-5 slds-p-around_x-small">
+                        <div class="dashboard-card card-escalated">
+                            <div class="card-icon">🔺</div>
+                            <div class="card-number">{summary.escalated}</div>
+                            <div class="card-label">Escalated</div>
+                        </div>
+                    </div>
+
+                    <!-- Resolved Card -->
+                    <div class="slds-col slds-size_1-of-5 slds-p-around_x-small">
+                        <div class="dashboard-card card-resolved">
+                            <div class="card-icon">✅</div>
+                            <div class="card-number">{summary.resolved}</div>
+                            <div class="card-label">Resolved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Priority Breakdown ═══ -->
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <div class="slds-text-heading_medium slds-p-bottom_small">
+                    <lightning-icon icon-name="utility:priority" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    Priority Breakdown
+                </div>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <!-- High Priority -->
+                    <div class="slds-col slds-size_1-of-3 slds-p-around_x-small">
+                        <div class="priority-card priority-high">
+                            <div class="priority-badge">🔴 HIGH</div>
+                            <div class="priority-count">{summary.high}</div>
+                            <div class="priority-bar">
+                                <div class="priority-bar-fill bar-high" style={highBarStyle}></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Medium Priority -->
+                    <div class="slds-col slds-size_1-of-3 slds-p-around_x-small">
+                        <div class="priority-card priority-medium">
+                            <div class="priority-badge">🟡 MEDIUM</div>
+                            <div class="priority-count">{summary.medium}</div>
+                            <div class="priority-bar">
+                                <div class="priority-bar-fill bar-medium" style={mediumBarStyle}></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Low Priority -->
+                    <div class="slds-col slds-size_1-of-3 slds-p-around_x-small">
+                        <div class="priority-card priority-low">
+                            <div class="priority-badge">🟢 LOW</div>
+                            <div class="priority-count">{summary.low}</div>
+                            <div class="priority-bar">
+                                <div class="priority-bar-fill bar-low" style={lowBarStyle}></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </template>
+
+        <!-- ═══ Recent Cases Table ═══ -->
+        <template lwc:if={cases}>
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <div class="slds-text-heading_medium slds-p-bottom_small">
+                    <lightning-icon icon-name="utility:list" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    Recent Cases
+                </div>
+                <lightning-datatable
+                    key-field="Id"
+                    data={cases}
+                    columns={columns}
+                    hide-checkbox-column
+                    show-row-number-column
+                    default-sort-direction="desc"
+                    sorted-by="CreatedDate">
+                </lightning-datatable>
+            </div>
+        </template>
+
+        <!-- ═══ Refresh Button ═══ -->
+        <div slot="actions">
+            <lightning-button 
+                label="Refresh" 
+                icon-name="utility:refresh" 
+                onclick={handleRefresh}
+                variant="brand">
+            </lightning-button>
+        </div>
+
+    </lightning-card>
+</template>
