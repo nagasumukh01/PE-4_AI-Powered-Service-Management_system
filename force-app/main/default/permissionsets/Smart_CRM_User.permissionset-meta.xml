@@ -40,67 +40,65 @@
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Customer__c.Email__c</field><readable>true</readable>
+        <editable>true</editable>
+        <field>Customer__c.Phone__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Customer__c.Phone__c</field><readable>true</readable>
+        <editable>true</editable>
+        <field>Customer__c.Company__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Customer__c.Company__c</field><readable>true</readable>
+        <editable>true</editable>
+        <field>Service_Case__c.Description__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Customer__c.Status__c</field><readable>true</readable>
+        <editable>true</editable>
+        <field>Service_Case__c.Priority__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Service_Case__c.Subject__c</field><readable>true</readable>
+        <editable>true</editable>
+        <field>Service_Case__c.Assigned_Agent__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Service_Case__c.Description__c</field><readable>true</readable>
+        <editable>true</editable>
+        <field>Service_Case__c.Resolution_Notes__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Service_Case__c.Priority__c</field><readable>true</readable>
+        <editable>true</editable>
+        <field>Service_Case__c.Resolved_Date__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Service_Case__c.Status__c</field><readable>true</readable>
+        <editable>false</editable>
+        <field>Service_Case__c.AI_Prediction_Score__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Agent__c.Is_Available__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Service_Case__c.Customer__c</field><readable>true</readable>
+        <editable>true</editable>
+        <field>Agent__c.Cases_Assigned__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Service_Case__c.Assigned_Agent__c</field><readable>true</readable>
+        <editable>true</editable>
+        <field>Feedback__c.Comments__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <editable>true</editable><field>Service_Case__c.Resolution_Notes__c</field><readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable><field>Service_Case__c.Resolved_Date__c</field><readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>false</editable><field>Service_Case__c.AI_Prediction_Score__c</field><readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable><field>Agent__c.Email__c</field><readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable><field>Agent__c.Specialization__c</field><readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable><field>Agent__c.Is_Available__c</field><readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable><field>Agent__c.Cases_Assigned__c</field><readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable><field>Feedback__c.Case__c</field><readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable><field>Feedback__c.Rating__c</field><readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable><field>Feedback__c.Comments__c</field><readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable><field>Feedback__c.Submitted_Date__c</field><readable>true</readable>
+        <editable>true</editable>
+        <field>Feedback__c.Submitted_Date__c</field>
+        <readable>true</readable>
     </fieldPermissions>
     <tabSettings>
         <tab>Customer__c</tab>
