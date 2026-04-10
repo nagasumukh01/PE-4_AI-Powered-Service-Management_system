@@ -79,7 +79,6 @@
         <field>Service_Case__c.AI_Prediction_Score__c</field>
         <readable>true</readable>
     </fieldPermissions>
-
     <fieldPermissions>
         <editable>true</editable>
         <field>Agent__c.Is_Available__c</field>
